@@ -1,0 +1,27 @@
+{
+    "manifest_version": 3,
+    "name": "Copy Image with Shortcut",
+    "version": "1.0",
+    "description": "Копіює зображення в буфер обміну за допомогою шорткату.",
+    "permissions": ["scripting", "clipboardWrite", "activeTab"],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "commands": {
+        "copy-image": {
+            "suggested_key": {
+                "default": "Ctrl+Shift+Y"
+            },
+            "description": "Скопіювати зображення в буфер"
+        }
+    },
+    "content_scripts": [
+        {
+            "matches": ["<all_urls>"],
+            "js": ["content.js"]
+        }
+    ],
+    "action": {
+        "default_title": "Copy Image"
+    }
+}
